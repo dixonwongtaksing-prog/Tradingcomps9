@@ -22,4 +22,4 @@ try:
     render_comp_table(data, "Wealth Management & Advisory", show_sub_sectors=True)
 except Exception as e:
     st.error(f"Error loading data: {e}")
-    st.info("Run the data fetcher to populate the database.")
+    st.info("Go to **Fetch Data** in the sidebar to pull data from Yahoo Finance.")

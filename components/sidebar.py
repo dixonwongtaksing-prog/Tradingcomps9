@@ -1,5 +1,6 @@
 """
 Shared sidebar component: dark rail, institutional style.
+Triggers auto fetch check on every page load.
 """
 
 import streamlit as st
@@ -9,10 +10,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config.settings import DB_PATH
 from fetcher.db_manager import DBManager
+from fetcher.auto_fetch import check_and_fetch, get_fetch_status
 
 
 def render_sidebar():
     """Render the shared sidebar across all pages."""
+
+    # Trigger auto fetch check on every page load
+    check_and_fetch()
 
     st.markdown("""
 <style>
@@ -103,6 +108,25 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNavItems"] [aria-selecte
     )
     st.sidebar.divider()
 
+    # Auto fetch status banner (shows only while running)
+    status = get_fetch_status()
+    if status["running"]:
+        prog = status["progress"]
+        total = status["total"]
+        tick = status["current_ticker"]
+        pct = int(prog / total * 100) if total else 0
+        st.sidebar.markdown(
+            f"<div style='background:#1E3A5F;border:1px solid #2563EB;border-radius:6px;"
+            f"padding:8px 10px;margin-bottom:10px;'>"
+            f"<p style='font-size:10px;font-weight:700;color:#60A5FA;"
+            f"text-transform:uppercase;letter-spacing:0.08em;margin:0 0 4px 0;'>"
+            f"Auto Fetch Running</p>"
+            f"<p style='font-size:12px;color:#93C5FD;margin:0;'>"
+            f"{prog}/{total} ({pct}%) · {tick}</p>"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+
     # Last updated
     db = DBManager(DB_PATH)
     try:
@@ -132,11 +156,12 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNavItems"] [aria-selecte
 
     st.sidebar.divider()
 
-    # Data source
+    # Data source + schedule
     st.sidebar.markdown(
         "<p style='font-size:10px;font-weight:700;color:#374151;"
         "text-transform:uppercase;letter-spacing:0.10em;margin:0 0 5px 0;'>"
         "Data Source</p>"
-        "<p style='font-size:13px;font-weight:600;color:#CBD5E1;margin:0;'>Yahoo Finance</p>",
+        "<p style='font-size:13px;font-weight:600;color:#CBD5E1;margin:0 0 2px 0;'>Yahoo Finance</p>"
+        "<p style='font-size:10px;color:#4B5563;margin:0;'>Auto refresh daily after 6 PM ET</p>",
         unsafe_allow_html=True,
     )

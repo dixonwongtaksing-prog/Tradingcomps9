@@ -167,6 +167,9 @@ pg = st.navigation({
     "Explore": [
         st.Page("views/20_Screener.py",      title="Screener",                   icon=":material/filter_alt:"),
     ],
+    "Admin": [
+        st.Page("views/99_Fetch_Data.py",    title="Fetch Data",                 icon=":material/download:"),
+    ],
 })
 
 pg.run()

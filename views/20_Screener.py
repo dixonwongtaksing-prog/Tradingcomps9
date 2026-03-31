@@ -27,7 +27,7 @@ db = DBManager(DB_PATH)
 data = db.get_all_latest_snapshots()
 
 if not data:
-    st.info("No data available. Run the data fetcher to populate the database.")
+    st.warning("No data available. Go to **Fetch Data** in the sidebar to pull data from Yahoo Finance.")
     st.stop()
 
 df = pd.DataFrame(data)

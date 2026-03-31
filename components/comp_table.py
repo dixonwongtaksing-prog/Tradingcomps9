@@ -172,7 +172,7 @@ def render_comp_table(data: list[dict], title: str, show_sub_sectors: bool = Tru
         show_sub_sectors: whether to show sub sector badge column
     """
     if not data:
-        st.info("No data available. Run the data fetcher to populate the database.")
+        st.warning("No data available. Go to **Fetch Data** in the sidebar to pull data from Yahoo Finance.")
         return
 
     df = pd.DataFrame(data)
